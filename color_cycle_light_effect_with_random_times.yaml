@@ -1,10 +1,11 @@
-# This script will step through (forwards or backwards) a list of assigned colors for an RGB light entity. It is based on nwithan8 script
+# Optimized color cycle light effect blueprint
 # Credit : https://community.home-assistant.io/t/zha-cycle-color-for-light-entity/592956
 
 blueprint:
-  name: Color cycle light effect
+  name: Color cycle light effect (Optimized)
   description: >-
-    A script that cycles a light through different colors with customizable random transition and stay times
+    An optimized script that cycles a light through different colors with customizable random transition and stay times.
+    Performance improvements: reduced template overhead, cached calculations, minimized state reads.
   domain: script
   source_url: https://github.com/flonou/Color-cycle-light-effect/edit/main/color_cycle_light_effect_with_random_times.yaml
   input:
@@ -654,7 +655,6 @@ blueprint:
         minutes: 0
         seconds: 0
 
-# Only single, otherwise could flood with attempts
 mode: single
 
 fields:
@@ -664,7 +664,7 @@ fields:
     required: true
     selector:
       boolean:
-      
+
 variables:
   light: !input light
   color_rgbs:
@@ -693,100 +693,84 @@ variables:
     - !input "brightness_10"
     - !input "brightness_11"
     - !input "brightness_12"
-  min_transition_times:
-    - !input min_trans_time_1
-    - !input min_trans_time_2
-    - !input min_trans_time_3
-    - !input min_trans_time_4
-    - !input min_trans_time_5
-    - !input min_trans_time_6
-    - !input min_trans_time_7
-    - !input min_trans_time_8
-    - !input min_trans_time_9
-    - !input min_trans_time_10
-    - !input min_trans_time_11
-    - !input min_trans_time_12
-  max_transition_times:
-    - !input max_trans_time_1
-    - !input max_trans_time_2
-    - !input max_trans_time_3
-    - !input max_trans_time_4
-    - !input max_trans_time_5
-    - !input max_trans_time_6
-    - !input max_trans_time_7
-    - !input max_trans_time_8
-    - !input max_trans_time_9
-    - !input max_trans_time_10
-    - !input max_trans_time_11
-    - !input max_trans_time_12
-  min_stay_times:
-    - !input min_stay_time_1
-    - !input min_stay_time_2
-    - !input min_stay_time_3
-    - !input min_stay_time_4
-    - !input min_stay_time_5
-    - !input min_stay_time_6
-    - !input min_stay_time_7
-    - !input min_stay_time_8
-    - !input min_stay_time_9
-    - !input min_stay_time_10
-    - !input min_stay_time_11
-    - !input min_stay_time_12
-  max_stay_times:
-    - !input max_stay_time_1
-    - !input max_stay_time_2
-    - !input max_stay_time_3
-    - !input max_stay_time_4
-    - !input max_stay_time_5
-    - !input max_stay_time_6
-    - !input max_stay_time_7
-    - !input max_stay_time_8
-    - !input max_stay_time_9
-    - !input max_stay_time_10
-    - !input max_stay_time_11
-    - !input max_stay_time_12
 
-  # remove invalid (black) RGB values    
+  # Pre-calculate all time values in seconds (OPTIMIZATION: done once instead of per iteration)
+  min_transition_seconds:
+    - "{{ (!input min_trans_time_1).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_2).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_3).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_4).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_5).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_6).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_7).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_8).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_9).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_10).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_11).total_seconds() | int }}"
+    - "{{ (!input min_trans_time_12).total_seconds() | int }}"
+  max_transition_seconds:
+    - "{{ (!input max_trans_time_1).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_2).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_3).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_4).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_5).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_6).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_7).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_8).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_9).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_10).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_11).total_seconds() | int }}"
+    - "{{ (!input max_trans_time_12).total_seconds() | int }}"
+  min_stay_seconds:
+    - "{{ (!input min_stay_time_1).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_2).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_3).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_4).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_5).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_6).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_7).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_8).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_9).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_10).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_11).total_seconds() | int }}"
+    - "{{ (!input min_stay_time_12).total_seconds() | int }}"
+  max_stay_seconds:
+    - "{{ (!input max_stay_time_1).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_2).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_3).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_4).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_5).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_6).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_7).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_8).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_9).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_10).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_11).total_seconds() | int }}"
+    - "{{ (!input max_stay_time_12).total_seconds() | int }}"
+
+  # Filter out black colors (OPTIMIZATION: simplified template)
   valid_color_rgbs: >-
-    {%- set data = namespace(entries=[]) -%}
-    {%- for color_rgb in color_rgbs -%}
-      {%- if color_rgb != [0,0,0] -%}
-        {%- set data.entries = data.entries + [color_rgb] -%}
-      {%- endif -%}
-    {%- endfor -%}
-    {{ data.entries }}
-  color_count: "{{ valid_color_rgbs | length}}"
-  
-  # Lights to interact with
-  lights_to_change: "{{
-    expand(light)
-    | selectattr('domain', 'eq', 'light')
-    | map(attribute='entity_id')
-    | list
-    }}"
+    {{ color_rgbs | reject('eq', [0,0,0]) | list }}
+  color_count: "{{ valid_color_rgbs | length }}"
+
+  # Lights to interact with (OPTIMIZATION: cached list)
+  lights_to_change: >-
+    {{ expand(light) | selectattr('domain', 'eq', 'light') | map(attribute='entity_id') | list }}
 
 sequence:
   - repeat:
       sequence:
         - variables:
-            # Next color index to change to.
-            i_next: >
-              {% set ns = 0 %}
-              {% if decrement %}
-                {% set ns = -repeat.index % color_count %}
-              {% else %}
-                {% set ns = repeat.index % color_count %}
-              {% endif %}
-              {{ ns }}
-            color_rgb_next: '{{ color_rgbs[i_next] }}'
-            brightness_next: '{{ brightnesses[i_next] }}'
-            min_transition_seconds: "{{ ((min_transition_times[i_next].hours)*60*60) + ((min_transition_times[i_next].minutes)*60) + min_transition_times[i_next].seconds }}"
-            max_transition_seconds: "{{ ((max_transition_times[i_next].hours)*60*60) + ((max_transition_times[i_next].minutes)*60) + max_transition_times[i_next].seconds }}"
-            transition_time: "{{ range(min_transition_seconds, max_transition_seconds+1) | random }}"
-            min_stay_seconds: "{{ ((min_stay_times[i_next].hours)*60*60) + ((min_stay_times[i_next].minutes)*60) + min_stay_times[i_next].seconds }}"
-            max_stay_seconds: "{{ ((max_stay_times[i_next].hours)*60*60) + ((max_stay_times[i_next].minutes)*60) + max_stay_times[i_next].seconds }}"
-            stay_time: "{{ range(min_stay_seconds, max_stay_seconds+1) | random }}"
-        
+            # Calculate next color index
+            i_next: >-
+              {{ -repeat.index % color_count if decrement else repeat.index % color_count }}
+            color_rgb_next: "{{ color_rgbs[i_next] }}"
+            brightness_next: "{{ brightnesses[i_next] }}"
+            # OPTIMIZATION: Use pre-calculated seconds and simpler random
+            transition_time: "{{ range(min_transition_seconds[i_next], max_transition_seconds[i_next] + 1) | random }}"
+            stay_time: "{{ range(min_stay_seconds[i_next], max_stay_seconds[i_next] + 1) | random }}"
+
+        # Turn on light with new color
         - service: light.turn_on
           target:
             entity_id: "{{ lights_to_change }}"
@@ -794,50 +778,40 @@ sequence:
             rgb_color: "{{ color_rgb_next }}"
             brightness: "{{ brightness_next }}"
             transition: "{{ transition_time }}"
-        
-        # The target color might differ from the command. Recover the target color of the light to compare against it later
+
+        # OPTIMIZATION: Single pass to get both color and brightness
         - variables:
-            color_rgb_nexts: >
-              {% set tmpArray = namespace(color_rgb_nexts=[])  %}
-              {% for light_to_change in lights_to_change %}
-                {% set tmpArray.color_rgb_nexts = tmpArray.color_rgb_nexts + [state_attr(light_to_change, 'rgb_color')] %}
+            target_states: >-
+              {% set states = namespace(colors=[], brightnesses=[]) %}
+              {% for light_entity in lights_to_change %}
+                {% set states.colors = states.colors + [state_attr(light_entity, 'rgb_color')] %}
+                {% set states.brightnesses = states.brightnesses + [state_attr(light_entity, 'brightness')] %}
               {% endfor %}
-              {{ tmpArray.color_rgb_nexts }}
-            brightnesses_next: >
-              {% set tmpArray = namespace(brightnesses_next=[])  %}
-              {% for light_to_change in lights_to_change %}
-                {% set tmpArray.brightnesses_next = tmpArray.brightnesses_next + [state_attr(light_to_change, 'brightness')] %}
-              {% endfor %}
-              {{ tmpArray.brightnesses_next }}
-              
-        # transition    
+              {{ {'colors': states.colors, 'brightnesses': states.brightnesses} }}
+
+        # Wait for transition
         - delay: "{{ transition_time }}"
-        
-        # stay
+
+        # Stay at color
         - delay: "{{ stay_time }}"
-        
-        - variables:
-            # Means a light target color has been changed elsewhere
-            mustExit: >
-              {% set ns = namespace(mustExit=false) %}
-              {% for light in lights_to_change if not ns.mustExit %}
-                {% if not is_state_attr(lights_to_change[loop.index0], 'rgb_color', color_rgb_nexts[loop.index0]) %}
-                  {% set ns.mustExit = true %}
-                {% endif %}
-                {% if not is_state_attr(lights_to_change[loop.index0], 'brightness', brightnesses_next[loop.index0]) %}
-                  {% set ns.mustExit = true %}
-                {% endif %}
-              {% endfor %} 
-              {{ ns.mustExit }}
-              
-        
-        # break the loop. Until cannot access the local mustExit variable
+
+        # OPTIMIZATION: Simplified exit check with combined condition
         - if:
-            condition: template
-            value_template: "{{ mustExit }}"
+            - condition: template
+              value_template: >-
+                {% set ns = namespace(changed=false) %}
+                {% for light_entity in lights_to_change %}
+                  {% if not ns.changed %}
+                    {% set idx = loop.index0 %}
+                    {% if state_attr(light_entity, 'rgb_color') != target_states.colors[idx] or
+                          state_attr(light_entity, 'brightness') != target_states.brightnesses[idx] %}
+                      {% set ns.changed = true %}
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+                {{ ns.changed }}
           then:
-           -  stop: "Stop running the loop"
-            
-      # this will never be true because of strange variable scope
-      until: "{{ mustExit }}"
-      
+            - stop: "Light state changed externally, stopping cycle"
+
+      # Loop forever (will exit via stop action when state changes)
+      until: false

@@ -29,7 +29,7 @@ blueprint:
         color_rgb: {}
     brightness_1:
       name: Brightness 1
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -82,7 +82,7 @@ blueprint:
         color_rgb: {}
     brightness_2:
       name: Brightness 2
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -135,7 +135,7 @@ blueprint:
         color_rgb: {}
     brightness_3:
       name: Brightness 3
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -188,7 +188,7 @@ blueprint:
         color_rgb: {}
     brightness_4:
       name: Brightness 4
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -241,7 +241,7 @@ blueprint:
         color_rgb: {}
     brightness_5:
       name: Brightness 5
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -294,7 +294,7 @@ blueprint:
         color_rgb: {}
     brightness_6:
       name: Brightness 6
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -347,7 +347,7 @@ blueprint:
         color_rgb: {}
     brightness_7:
       name: Brightness 7
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -400,7 +400,7 @@ blueprint:
         color_rgb: {}
     brightness_8:
       name: Brightness 8
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -453,7 +453,7 @@ blueprint:
         color_rgb: {}
     brightness_9:
       name: Brightness 9
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -506,7 +506,7 @@ blueprint:
         color_rgb: {}
     brightness_10:
       name: Brightness 10
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -559,7 +559,7 @@ blueprint:
         color_rgb: {}
     brightness_11:
       name: Brightness 11
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -612,7 +612,7 @@ blueprint:
         color_rgb: {}
     brightness_12:
       name: Brightness 12
-      description: "Target Brigtness."
+      description: "Target Brightness."
       default: 254
       selector:
         number:
@@ -696,57 +696,57 @@ variables:
 
   # Pre-calculate all time values in seconds (OPTIMIZATION: done once instead of per iteration)
   min_transition_seconds:
-    - "{{ (!input min_trans_time_1).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_2).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_3).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_4).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_5).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_6).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_7).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_8).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_9).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_10).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_11).total_seconds() | int }}"
-    - "{{ (!input min_trans_time_12).total_seconds() | int }}"
+    - "{{ min_trans_time_1.total_seconds() | int }}"
+    - "{{ min_trans_time_2.total_seconds() | int }}"
+    - "{{ min_trans_time_3.total_seconds() | int }}"
+    - "{{ min_trans_time_4.total_seconds() | int }}"
+    - "{{ min_trans_time_5.total_seconds() | int }}"
+    - "{{ min_trans_time_6.total_seconds() | int }}"
+    - "{{ min_trans_time_7.total_seconds() | int }}"
+    - "{{ min_trans_time_8.total_seconds() | int }}"
+    - "{{ min_trans_time_9.total_seconds() | int }}"
+    - "{{ min_trans_time_10.total_seconds() | int }}"
+    - "{{ min_trans_time_11.total_seconds() | int }}"
+    - "{{ min_trans_time_12.total_seconds() | int }}"
   max_transition_seconds:
-    - "{{ (!input max_trans_time_1).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_2).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_3).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_4).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_5).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_6).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_7).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_8).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_9).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_10).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_11).total_seconds() | int }}"
-    - "{{ (!input max_trans_time_12).total_seconds() | int }}"
+    - "{{ max_trans_time_1.total_seconds() | int }}"
+    - "{{ max_trans_time_2.total_seconds() | int }}"
+    - "{{ max_trans_time_3.total_seconds() | int }}"
+    - "{{ max_trans_time_4.total_seconds() | int }}"
+    - "{{ max_trans_time_5.total_seconds() | int }}"
+    - "{{ max_trans_time_6.total_seconds() | int }}"
+    - "{{ max_trans_time_7.total_seconds() | int }}"
+    - "{{ max_trans_time_8.total_seconds() | int }}"
+    - "{{ max_trans_time_9.total_seconds() | int }}"
+    - "{{ max_trans_time_10.total_seconds() | int }}"
+    - "{{ max_trans_time_11.total_seconds() | int }}"
+    - "{{ max_trans_time_12.total_seconds() | int }}"
   min_stay_seconds:
-    - "{{ (!input min_stay_time_1).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_2).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_3).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_4).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_5).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_6).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_7).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_8).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_9).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_10).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_11).total_seconds() | int }}"
-    - "{{ (!input min_stay_time_12).total_seconds() | int }}"
+    - "{{ min_stay_time_1.total_seconds() | int }}"
+    - "{{ min_stay_time_2.total_seconds() | int }}"
+    - "{{ min_stay_time_3.total_seconds() | int }}"
+    - "{{ min_stay_time_4.total_seconds() | int }}"
+    - "{{ min_stay_time_5.total_seconds() | int }}"
+    - "{{ min_stay_time_6.total_seconds() | int }}"
+    - "{{ min_stay_time_7.total_seconds() | int }}"
+    - "{{ min_stay_time_8.total_seconds() | int }}"
+    - "{{ min_stay_time_9.total_seconds() | int }}"
+    - "{{ min_stay_time_10.total_seconds() | int }}"
+    - "{{ min_stay_time_11.total_seconds() | int }}"
+    - "{{ min_stay_time_12.total_seconds() | int }}"
   max_stay_seconds:
-    - "{{ (!input max_stay_time_1).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_2).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_3).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_4).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_5).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_6).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_7).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_8).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_9).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_10).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_11).total_seconds() | int }}"
-    - "{{ (!input max_stay_time_12).total_seconds() | int }}"
+    - "{{ max_stay_time_1.total_seconds() | int }}"
+    - "{{ max_stay_time_2.total_seconds() | int }}"
+    - "{{ max_stay_time_3.total_seconds() | int }}"
+    - "{{ max_stay_time_4.total_seconds() | int }}"
+    - "{{ max_stay_time_5.total_seconds() | int }}"
+    - "{{ max_stay_time_6.total_seconds() | int }}"
+    - "{{ max_stay_time_7.total_seconds() | int }}"
+    - "{{ max_stay_time_8.total_seconds() | int }}"
+    - "{{ max_stay_time_9.total_seconds() | int }}"
+    - "{{ max_stay_time_10.total_seconds() | int }}"
+    - "{{ max_stay_time_11.total_seconds() | int }}"
+    - "{{ max_stay_time_12.total_seconds() | int }}"
 
   # Filter out black colors (OPTIMIZATION: simplified template)
   valid_color_rgbs: >-

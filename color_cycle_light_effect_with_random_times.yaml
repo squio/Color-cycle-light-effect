@@ -694,6 +694,56 @@ variables:
     - !input "brightness_11"
     - !input "brightness_12"
 
+  # Get all time inputs first
+  min_trans_time_1: !input min_trans_time_1
+  min_trans_time_2: !input min_trans_time_2
+  min_trans_time_3: !input min_trans_time_3
+  min_trans_time_4: !input min_trans_time_4
+  min_trans_time_5: !input min_trans_time_5
+  min_trans_time_6: !input min_trans_time_6
+  min_trans_time_7: !input min_trans_time_7
+  min_trans_time_8: !input min_trans_time_8
+  min_trans_time_9: !input min_trans_time_9
+  min_trans_time_10: !input min_trans_time_10
+  min_trans_time_11: !input min_trans_time_11
+  min_trans_time_12: !input min_trans_time_12
+  max_trans_time_1: !input max_trans_time_1
+  max_trans_time_2: !input max_trans_time_2
+  max_trans_time_3: !input max_trans_time_3
+  max_trans_time_4: !input max_trans_time_4
+  max_trans_time_5: !input max_trans_time_5
+  max_trans_time_6: !input max_trans_time_6
+  max_trans_time_7: !input max_trans_time_7
+  max_trans_time_8: !input max_trans_time_8
+  max_trans_time_9: !input max_trans_time_9
+  max_trans_time_10: !input max_trans_time_10
+  max_trans_time_11: !input max_trans_time_11
+  max_trans_time_12: !input max_trans_time_12
+  min_stay_time_1: !input min_stay_time_1
+  min_stay_time_2: !input min_stay_time_2
+  min_stay_time_3: !input min_stay_time_3
+  min_stay_time_4: !input min_stay_time_4
+  min_stay_time_5: !input min_stay_time_5
+  min_stay_time_6: !input min_stay_time_6
+  min_stay_time_7: !input min_stay_time_7
+  min_stay_time_8: !input min_stay_time_8
+  min_stay_time_9: !input min_stay_time_9
+  min_stay_time_10: !input min_stay_time_10
+  min_stay_time_11: !input min_stay_time_11
+  min_stay_time_12: !input min_stay_time_12
+  max_stay_time_1: !input max_stay_time_1
+  max_stay_time_2: !input max_stay_time_2
+  max_stay_time_3: !input max_stay_time_3
+  max_stay_time_4: !input max_stay_time_4
+  max_stay_time_5: !input max_stay_time_5
+  max_stay_time_6: !input max_stay_time_6
+  max_stay_time_7: !input max_stay_time_7
+  max_stay_time_8: !input max_stay_time_8
+  max_stay_time_9: !input max_stay_time_9
+  max_stay_time_10: !input max_stay_time_10
+  max_stay_time_11: !input max_stay_time_11
+  max_stay_time_12: !input max_stay_time_12
+
   # Pre-calculate all time values in seconds (OPTIMIZATION: done once instead of per iteration)
   min_transition_seconds:
     - "{{ min_trans_time_1.total_seconds() | int }}"

@@ -2,7 +2,7 @@
 # Credit : https://community.home-assistant.io/t/zha-cycle-color-for-light-entity/592956
 
 blueprint:
-  name: Color cycle light effect (Optimized)
+  name: Color cycle light effect
   description: >-
     An optimized script that cycles a light through different colors with customizable random transition and stay times.
     Performance improvements: reduced template overhead, cached calculations, minimized state reads.
@@ -814,4 +814,6 @@ sequence:
             - stop: "Light state changed externally, stopping cycle"
 
       # Loop forever (will exit via stop action when state changes)
-      until: false
+      until:
+        - condition: template
+          value_template: "false"
